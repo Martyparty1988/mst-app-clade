@@ -1,0 +1,170 @@
+/**
+ * MST Global Styles
+ * 
+ * iOS-first, mobile-first styly.
+ */
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ===== BASE STYLES ===== */
+@layer base {
+  /* Prevent overscroll bounce on iOS */
+  html {
+    overscroll-behavior: none;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  /* Safe viewport height (avoid 100vh issue on iOS) */
+  html, body, #root {
+    height: 100%;
+    height: 100dvh; /* Dynamic viewport height */
+  }
+
+  body {
+    @apply bg-ios-gray-6 text-gray-900 antialiased;
+    font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Roboto, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    /* Prevent text selection on double tap */
+    -webkit-user-select: none;
+    user-select: none;
+    /* Prevent pull-to-refresh */
+    overscroll-behavior-y: contain;
+  }
+
+  /* Allow text selection in inputs */
+  input, textarea {
+    -webkit-user-select: text;
+    user-select: text;
+  }
+
+  /* Remove tap highlight on iOS */
+  * {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* Smooth scrolling */
+  * {
+    scroll-behavior: smooth;
+  }
+}
+
+/* ===== COMPONENT STYLES ===== */
+@layer components {
+  /* iOS Glassmorphism */
+  .glass {
+    @apply bg-white/80 backdrop-blur-ios;
+  }
+
+  .glass-dark {
+    @apply bg-gray-900/80 backdrop-blur-ios;
+  }
+
+  /* Safe area padding */
+  .safe-area-top {
+    padding-top: env(safe-area-inset-top);
+  }
+
+  .safe-area-bottom {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+
+  .safe-area-x {
+    padding-left: env(safe-area-inset-left);
+    padding-right: env(safe-area-inset-right);
+  }
+
+  .safe-area-all {
+    padding-top: env(safe-area-inset-top);
+    padding-bottom: env(safe-area-inset-bottom);
+    padding-left: env(safe-area-inset-left);
+    padding-right: env(safe-area-inset-right);
+  }
+
+  /* iOS-style card */
+  .card {
+    @apply bg-white rounded-ios-lg shadow-ios;
+  }
+
+  /* iOS-style list item */
+  .list-item {
+    @apply bg-white px-4 py-3 flex items-center justify-between;
+    @apply active:bg-ios-gray-5 transition-colors;
+  }
+
+  .list-item:first-child {
+    @apply rounded-t-ios-lg;
+  }
+
+  .list-item:last-child {
+    @apply rounded-b-ios-lg;
+  }
+
+  /* iOS-style divider */
+  .divider {
+    @apply h-px bg-ios-gray-4 ml-4;
+  }
+
+  /* Touch feedback */
+  .touch-feedback {
+    @apply active:opacity-70 active:scale-[0.98] transition-all duration-100;
+  }
+
+  /* Status colors for cells */
+  .status-pending {
+    @apply bg-status-pending;
+  }
+
+  .status-in-progress {
+    @apply bg-status-in-progress;
+  }
+
+  .status-completed {
+    @apply bg-status-completed;
+  }
+
+  .status-skipped {
+    @apply bg-status-skipped;
+  }
+}
+
+/* ===== UTILITY STYLES ===== */
+@layer utilities {
+  /* Hide scrollbar but keep functionality */
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Truncate text */
+  .truncate-2 {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .truncate-3 {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  /* Fixed bottom with safe area */
+  .fixed-bottom-safe {
+    @apply fixed bottom-0 left-0 right-0;
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+
+  /* Minimum touch target (44x44 for iOS) */
+  .touch-target {
+    @apply min-w-[44px] min-h-[44px];
+  }
+}
