@@ -14,9 +14,10 @@ import {
   ErrorState,
   EmptyState,
   IconButton,
+  useDisclosure,
 } from '../../shared';
 import { useConversations } from '../../application/hooks/useChat';
-import { ConversationList } from './components';
+import { ConversationList, NewConversationModal } from './components';
 import { ConversationDetailScreen } from './ConversationDetailScreen';
 
 /**
@@ -32,6 +33,7 @@ export function ChatScreen() {
 
   const [selectedConversationId, setSelectedConversationId] = useState<string | null>(null);
   const [searchQuery, setSearchQuery] = useState('');
+  const newConversationModal = useDisclosure();
 
   // Load on mount
   useEffect(() => {
@@ -91,9 +93,7 @@ export function ChatScreen() {
             <IconButton
               icon={<ComposeIcon />}
               label="Nová konverzace"
-              onClick={() => {
-                // TODO: Otevřít modal pro novou konverzaci
-              }}
+              onClick={newConversationModal.open}
             />
           }
         />
@@ -134,9 +134,7 @@ export function ChatScreen() {
               !searchQuery
                 ? {
                     label: 'Nová konverzace',
-                    onClick: () => {
-                      // TODO: Otevřít modal pro novou konverzaci
-                    },
+                    onClick: newConversationModal.open,
                   }
                 : undefined
             }
@@ -149,6 +147,16 @@ export function ChatScreen() {
           />
         )}
       </ScreenContent>
+
+      {/* New Conversation Modal */}
+      <NewConversationModal
+        isOpen={newConversationModal.isOpen}
+        onClose={newConversationModal.close}
+        onConversationCreated={(conversationId) => {
+          setSelectedConversationId(conversationId);
+          refresh();
+        }}
+      />
     </Screen>
   );
 }
