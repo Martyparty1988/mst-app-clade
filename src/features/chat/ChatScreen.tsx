@@ -5,6 +5,7 @@
  * Firemní chat ve stylu WhatsApp.
  */
 
+
 import React, { useEffect, useState } from 'react';
 import {
   Screen,
@@ -33,7 +34,6 @@ export function ChatScreen() {
 
   const [selectedConversationId, setSelectedConversationId] = useState<string | null>(null);
   const [searchQuery, setSearchQuery] = useState('');
-  const newConversationModal = useDisclosure();
 
   // Load on mount
   useEffect(() => {
@@ -74,13 +74,18 @@ export function ChatScreen() {
   // Filter by search
   const filteredConversations = searchQuery
     ? conversationList.filter((c) =>
-        c.title.toLowerCase().includes(searchQuery.toLowerCase())
-      )
+      c.title.toLowerCase().includes(searchQuery.toLowerCase())
+    )
     : conversationList;
 
   const handleSelectConversation = (conversationId: string) => {
     markAsRead(conversationId);
     setSelectedConversationId(conversationId);
+  };
+
+  const handleConversationCreated = (conversationId: string) => {
+    refresh();
+    handleSelectConversation(conversationId);
   };
 
   return (
@@ -93,7 +98,9 @@ export function ChatScreen() {
             <IconButton
               icon={<ComposeIcon />}
               label="Nová konverzace"
-              onClick={newConversationModal.open}
+              onClick={() => {
+                // TODO: Otevřít modal pro novou konverzaci
+              }}
             />
           }
         />
@@ -133,9 +140,11 @@ export function ChatScreen() {
             action={
               !searchQuery
                 ? {
-                    label: 'Nová konverzace',
-                    onClick: newConversationModal.open,
-                  }
+                  label: 'Nová konverzace',
+                  onClick: () => {
+                    // TODO: Otevřít modal pro novou konverzaci
+                  },
+                }
                 : undefined
             }
             className="py-12"
@@ -147,16 +156,6 @@ export function ChatScreen() {
           />
         )}
       </ScreenContent>
-
-      {/* New Conversation Modal */}
-      <NewConversationModal
-        isOpen={newConversationModal.isOpen}
-        onClose={newConversationModal.close}
-        onConversationCreated={(conversationId) => {
-          setSelectedConversationId(conversationId);
-          refresh();
-        }}
-      />
     </Screen>
   );
 }
