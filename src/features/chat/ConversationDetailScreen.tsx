@@ -5,9 +5,9 @@
  */
 
 import React, { useEffect, useRef } from 'react';
-import { LoadingScreen, ErrorState } from '../../../shared';
-import { useConversationDetail } from '../../../application/hooks/useChat';
-import { ChatHeader, MessageBubble, ChatInput } from '../components';
+import { LoadingScreen, ErrorState } from '../../shared';
+import { useConversationDetail } from '../../application/hooks/useChat';
+import { ChatHeader, MessageBubble, ChatInput } from './components';
 
 /**
  * Props

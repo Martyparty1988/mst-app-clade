@@ -12,8 +12,6 @@ import type {
   MessageVM,
   ChatInputVM,
   TypingIndicatorVM,
-} from '../view-models/chat-vm';
-import {
   ChatUserVM,
 } from '../view-models/chat-vm';
 import { chatRepository } from '../../data/repositories/chat-repository';

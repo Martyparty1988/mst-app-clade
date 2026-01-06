@@ -20,15 +20,15 @@ import {
   LoadingScreen,
   ErrorState,
   IconButton,
-} from '../../../shared';
-import { useFieldMap } from '../../../application';
+} from '../../shared';
+import { useFieldMap } from '../../application';
 import {
   TableGrid,
   SelectionBar,
   WorkConfirmationSheet,
   StatsHeader,
   QuickActions,
-} from '../components';
+} from './components';
 
 /**
  * Props

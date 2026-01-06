@@ -27,6 +27,7 @@ import {
 } from '../../../shared';
 import type { WorkConfirmationSheetVM } from '../../../application';
 import { WORK_TYPE_LABELS } from '../../../application';
+import type { WorkType } from '../../../domain';
 
 /**
  * Props
@@ -37,7 +38,7 @@ export interface WorkConfirmationSheetProps {
   /** Zavření sheetu */
   onClose: () => void;
   /** Změna work type */
-  onWorkTypeChange: (workType: string) => void;
+  onWorkTypeChange: (workType: WorkType) => void;
   /** Změna poznámek */
   onNotesChange: (notes: string) => void;
   /** Potvrzení - SPOUŠTÍ ZÁPIS */
@@ -73,7 +74,7 @@ export function WorkConfirmationSheet({
   submitError = null,
   submitSuccess = false,
 }: WorkConfirmationSheetProps) {
-  
+
   const handleSubmit = () => {
     hapticFeedback('medium');
     onSubmit();
@@ -96,8 +97,8 @@ export function WorkConfirmationSheet({
       <BottomSheetHeader
         title="Potvrdit práci"
         leftAction={
-          <TextButton 
-            color="blue" 
+          <TextButton
+            color="blue"
             onClick={handleClose}
             disabled={isSubmitting}
           >
@@ -147,7 +148,7 @@ export function WorkConfirmationSheet({
           <ChipGroup
             options={WORK_TYPE_OPTIONS}
             value={sheet.workType}
-            onChange={onWorkTypeChange}
+            onChange={(value) => onWorkTypeChange(value as WorkType)}
           />
         </div>
 

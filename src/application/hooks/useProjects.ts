@@ -11,7 +11,7 @@ import {
   getTableRepository,
   getTableWorkStateRepository,
 } from '../../data';
-import type { CreateProjectDto, UpdateProjectDto, ProjectStatus } from '../../domain';
+import type { CreateProjectDto, UpdateProjectDto, ProjectStatus, CreateTableDto } from '../../domain';
 import { calculateProjectStatistics, enrichTableWithWorkState, enrichTableWithCalculations } from '../../domain';
 import type { ProjectListItemVM, ProjectDetailVM } from '../view-models';
 import {
@@ -163,7 +163,7 @@ export function useProjects(): UseProjectsReturn {
 
       // Vytvoříme stoly pro grid
       const { rows, columns } = dto.gridConfig;
-      const tableDtos = [];
+      const tableDtos: CreateTableDto[] = [];
 
       for (let row = 0; row < rows; row++) {
         for (let column = 0; column < columns; column++) {
