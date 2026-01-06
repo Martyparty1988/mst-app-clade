@@ -7,13 +7,12 @@
 
 import Dexie, { type Table } from 'dexie';
 import {
-import {
-    DATABASE_NAME,
-    DATABASE_VERSION,
-    TABLE_SCHEMAS,
-    type SyncQueueItem,
-    type SettingsRecord,
-  } from './schema';
+  DATABASE_NAME,
+  DATABASE_VERSION,
+  TABLE_SCHEMAS,
+  type SyncQueueItem,
+  type SettingsRecord,
+} from './schema';
 import {
   CHAT_TABLES,
   type ConversationRecord,
@@ -36,7 +35,7 @@ import type {
 export class MSTDatabase extends Dexie {
   // Tabulky s typy
   projects!: Table<Project, string>;
-  tables!: Table<TableEntity, string>;
+  solarTables!: Table<TableEntity, string>;
   tableWorkStates!: Table<TableWorkState, string>;
   workRecords!: Table<WorkRecord, string>;
   syncQueue!: Table<SyncQueueItem, number>;
@@ -61,7 +60,7 @@ export class MSTDatabase extends Dexie {
 
     // Mapování tabulek
     this.projects = this.table('projects');
-    this.tables = this.table('tables');
+    this.solarTables = this.table('tables');
     this.tableWorkStates = this.table('tableWorkStates');
     this.workRecords = this.table('workRecords');
     this.syncQueue = this.table('syncQueue');

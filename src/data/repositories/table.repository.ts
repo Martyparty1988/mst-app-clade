@@ -38,7 +38,7 @@ import {
  */
 class TableRepositoryImpl extends BaseRepository<Table> {
   constructor() {
-    super(getDatabase().tables, 'Table');
+    super(getDatabase().solarTables, 'Table');
   }
 
   /**
@@ -60,8 +60,8 @@ class TableRepositoryImpl extends BaseRepository<Table> {
     // Vytvoříme i default work state
     const db = getDatabase();
     try {
-      await db.transaction('rw', [db.tables, db.tableWorkStates], async () => {
-        await db.tables.add(table);
+      await db.transaction('rw', [db.solarTables, db.tableWorkStates], async () => {
+        await db.solarTables.add(table);
         await db.tableWorkStates.add(createDefaultWorkState(table.id));
       });
 
@@ -96,8 +96,8 @@ class TableRepositoryImpl extends BaseRepository<Table> {
 
     const db = getDatabase();
     try {
-      await db.transaction('rw', [db.tables, db.tableWorkStates], async () => {
-        await db.tables.bulkAdd(tables);
+      await db.transaction('rw', [db.solarTables, db.tableWorkStates], async () => {
+        await db.solarTables.bulkAdd(tables);
         await db.tableWorkStates.bulkAdd(workStates);
       });
 
@@ -196,7 +196,7 @@ class TableRepositoryImpl extends BaseRepository<Table> {
       const db = getDatabase();
 
       // Získáme stoly
-      const tables = await db.tables
+      const tables = await db.solarTables
         .where('projectId')
         .equals(projectId)
         .toArray();
@@ -236,7 +236,7 @@ class TableRepositoryImpl extends BaseRepository<Table> {
     try {
       const db = getDatabase();
 
-      const tables = await db.tables
+      const tables = await db.solarTables
         .where('id')
         .anyOf([...ids])
         .toArray();
@@ -272,8 +272,8 @@ class TableRepositoryImpl extends BaseRepository<Table> {
     try {
       const db = getDatabase();
 
-      await db.transaction('rw', [db.tables, db.tableWorkStates], async () => {
-        const tables = await db.tables
+      await db.transaction('rw', [db.solarTables, db.tableWorkStates], async () => {
+        const tables = await db.solarTables
           .where('projectId')
           .equals(projectId)
           .toArray();
@@ -281,7 +281,7 @@ class TableRepositoryImpl extends BaseRepository<Table> {
         const tableIds = tables.map((t) => t.id);
 
         await db.tableWorkStates.bulkDelete(tableIds);
-        await db.tables.where('projectId').equals(projectId).delete();
+        await db.solarTables.where('projectId').equals(projectId).delete();
       });
 
       return success(undefined);

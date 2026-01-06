@@ -149,7 +149,7 @@ class TableWorkStateRepositoryImpl {
       const db = getDatabase();
 
       // Nejdřív získáme table IDs projektu
-      const tables = await db.tables
+      const tables = await db.solarTables
         .where('projectId')
         .equals(projectId)
         .toArray();
@@ -180,7 +180,7 @@ class TableWorkStateRepositoryImpl {
     try {
       const db = getDatabase();
 
-      const tables = await db.tables
+      const tables = await db.solarTables
         .where('projectId')
         .equals(projectId)
         .toArray();

@@ -269,7 +269,7 @@ export function useConversationDetail(conversationId: string) {
         // TODO: Fetch other user name
       } else {
         avatarColor = conv.type === 'project' ? 'bg-ios-blue' : 'bg-ios-orange';
-        subtitle = `${conv.participantIds.length} členů`;
+        subtitle = `${conv.participantIds?.length || 0} členů`;
       }
 
       setDetail({
@@ -281,7 +281,7 @@ export function useConversationDetail(conversationId: string) {
           initials,
           avatarColor,
           isOnline: undefined,
-          participantCount: conv.participantIds.length,
+          participantCount: conv.participantIds?.length || 0,
           isMuted: conv.isMuted,
           isPinned: conv.isPinned,
         },

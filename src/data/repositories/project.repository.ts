@@ -225,10 +225,10 @@ class ProjectRepositoryImpl extends BaseRepository<Project> {
       // Transakce pro konzistenci
       await db.transaction(
         'rw',
-        [db.projects, db.tables, db.tableWorkStates, db.workRecords],
+        [db.projects, db.solarTables, db.tableWorkStates, db.workRecords],
         async () => {
           // Získáme všechny stoly projektu
-          const tables = await db.tables
+          const tables = await db.solarTables
             .where('projectId')
             .equals(id)
             .toArray();
@@ -239,7 +239,7 @@ class ProjectRepositoryImpl extends BaseRepository<Project> {
           await db.tableWorkStates.bulkDelete(tableIds);
 
           // Smažeme stoly
-          await db.tables.where('projectId').equals(id).delete();
+          await db.solarTables.where('projectId').equals(id).delete();
 
           // Smažeme work records
           await db.workRecords.where('projectId').equals(id).delete();
