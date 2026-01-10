@@ -5,6 +5,7 @@
  * Firemní chat ve stylu WhatsApp.
  */
 
+
 import React, { useEffect, useState } from 'react';
 import {
   Screen,
@@ -14,9 +15,10 @@ import {
   ErrorState,
   EmptyState,
   IconButton,
+  useDisclosure,
 } from '../../shared';
 import { useConversations } from '../../application/hooks/useChat';
-import { ConversationList } from './components';
+import { ConversationList, NewConversationModal } from './components';
 import { ConversationDetailScreen } from './ConversationDetailScreen';
 
 /**
@@ -72,13 +74,18 @@ export function ChatScreen() {
   // Filter by search
   const filteredConversations = searchQuery
     ? conversationList.filter((c) =>
-        c.title.toLowerCase().includes(searchQuery.toLowerCase())
-      )
+      c.title.toLowerCase().includes(searchQuery.toLowerCase())
+    )
     : conversationList;
 
   const handleSelectConversation = (conversationId: string) => {
     markAsRead(conversationId);
     setSelectedConversationId(conversationId);
+  };
+
+  const handleConversationCreated = (conversationId: string) => {
+    refresh();
+    handleSelectConversation(conversationId);
   };
 
   return (
@@ -133,11 +140,11 @@ export function ChatScreen() {
             action={
               !searchQuery
                 ? {
-                    label: 'Nová konverzace',
-                    onClick: () => {
-                      // TODO: Otevřít modal pro novou konverzaci
-                    },
-                  }
+                  label: 'Nová konverzace',
+                  onClick: () => {
+                    // TODO: Otevřít modal pro novou konverzaci
+                  },
+                }
                 : undefined
             }
             className="py-12"
